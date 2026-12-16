@@ -1,23 +1,24 @@
 <?php
-session_start();
+session_start(); // untuk nyimpen data login 
 require 'koneksi.php';
 
-if (isset($_POST['register'])) {
-    $nama     = htmlspecialchars($_POST['nama']);
+if (isset($_POST['register'])) { // cek apakah tombol register ditekan
+    $nama     = htmlspecialchars($_POST['nama']); // htmlspecialchars biar aman dari XSS
     $username = htmlspecialchars($_POST['username']);
-    $role     = $_POST['role']; // Nilainya 'admin' (Guru) atau 'siswa'
+    $role     = $_POST['role']; // role bisa "siswa" atau "admin"
     $kelas    = htmlspecialchars($_POST['kelas']);
-    $password = $_POST['password'];
+    $password = $_POST['password']; // password diacak sebelum disimpan ke database
 
     // 1
-    $cek = mysqli_query($conn, "SELECT * FROM users WHERE username = '$username'");
+    $cek = mysqli_query($conn, "SELECT * FROM users WHERE username = '$username'"); // cek apakah username sudah ada di database
     if (mysqli_num_rows($cek) > 0) {
         echo "<script>alert('Username sudah dipakai! Gunakan username lain.');</script>";
     } else {
-        // 2
-        $pw_acak = password_hash($password, PASSWORD_DEFAULT);
+       
+    // 2
+        $pw_acak = password_hash($password, PASSWORD_DEFAULT); // password diacak sebelum disimpan ke database
         $query   = "INSERT INTO users (nama, username, password, role, kelas, foto) 
-                    VALUES ('$nama', '$username', '$pw_acak', '$role', '$kelas', 'default.png')";
+                    VALUES ('$nama', '$username', '$pw_acak', '$role', '$kelas', 'default.png')"; // simpan data user baru ke database
 
         if (mysqli_query($conn, $query)) {
             // 3

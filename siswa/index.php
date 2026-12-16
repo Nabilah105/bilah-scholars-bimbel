@@ -8,6 +8,12 @@ if (!isset($_SESSION['login']) || $_SESSION['role'] !== 'siswa') {
 }
 
 $nama_siswa = $_SESSION['nama'];
+$id_user    = $_SESSION['id'];
+
+// Hitung statistik ringkas siswa untuk ditampilkan di kartu
+$jml_soal      = mysqli_num_rows(mysqli_query($conn, "SELECT id FROM soal"));
+$riwayat_saya  = mysqli_num_rows(mysqli_query($conn, "SELECT id FROM hasil_ujian WHERE id_user = '$id_user'"));
+$feedback_saya = mysqli_num_rows(mysqli_query($conn, "SELECT id FROM feedback_guru WHERE id_user = '$id_user'"));
 ?>
 
 <!DOCTYPE html>
@@ -16,8 +22,9 @@ $nama_siswa = $_SESSION['nama'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Siswa — Bilah Scholars</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="../assets/style.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -43,53 +50,72 @@ $nama_siswa = $_SESSION['nama'];
         <p class="text-muted mb-0">Pilih menu belajar di bawah ini untuk mulai mengasah kemampuanmu hari ini.</p>
     </div>
 
-    <!-- 4 Menu Utama POV Siswa -->
     <div class="row g-4">
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                <div class="card-body">
-                    <span class="badge bg-success-subtle text-success p-2 rounded-3 mb-3"><i class="bi bi-journal-text fs-4"></i></span>
-                    <h5 class="fw-bold">Latihan Soal Mapel</h5>
-                    <p class="text-muted small">Kerjakan soal per mata pelajaran secara santai tanpa batas waktu.</p>
-                    <a href="latihan.php" class="btn btn-success btn-sm rounded-pill px-3">Mulai Latihan</a>
+        <!-- KARTU 1: LATIHAN SOAL MAPEL -->
+        <div class="col-md-4">
+            <div class="cause-card h-100 d-flex flex-column">
+                <div class="cause-img">
+                    <img src="../image/program1.jpg" alt="Latihan Soal Mapel" loading="lazy">
+                    <span class="cause-tag">Mode Santai</span>
+                </div>
+                <div class="cause-body d-flex flex-column flex-grow-1">
+                    <h5 class="font-display fw-bold">Latihan Soal Mapel</h5>
+                    <p class="text-muted small mb-3">Kerjakan soal Matematika dan Bahasa Inggris secara santai tanpa batas waktu lengkap dengan pembahasannya.</p>
+                    <div class="cause-progress-track mb-2">
+                        <div class="cause-progress-fill" style="width: 80%;"></div>
+                    </div>
+                  
+                    <a href="latihan.php" class="cause-donate d-block text-center text-decoration-none mt-auto">
+                        Mulai Latihan <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                <div class="card-body">
-                    <span class="badge bg-warning-subtle text-warning p-2 rounded-3 mb-3"><i class="bi bi-stopwatch fs-4"></i></span>
-                    <h5 class="fw-bold">Simulasi Tryout (TO)</h5>
-                    <p class="text-muted small">Uji kesiapan ujian dengan hitung mundur timer otomatis.</p>
-                    <a href="tryout.php" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold">Mulai Tryout</a>
+        <!-- KARTU 2: LEADERBOARD SKOR -->
+        <div class="col-md-4">
+            <div class="cause-card h-100 d-flex flex-column">
+                <div class="cause-img">
+                    <img src="../image/program3.jpg" alt="Leaderboard Skor" loading="lazy">
+                    <span class="cause-tag">Peringkat</span>
+                </div>
+                <div class="cause-body d-flex flex-column flex-grow-1">
+                    <h5 class="font-display fw-bold">Leaderboard Skor</h5>
+                    <p class="text-muted small mb-3">Lihat peringkat skormu dibandingkan seluruh siswa aktif yang mengikuti latihan di Bilah Scholars.</p>
+                    <div class="cause-progress-track mb-2">
+                        <div class="cause-progress-fill" style="width: 75%;"></div>
+                    </div>
+                 
+                    <a href="leaderboard.php" class="cause-donate d-block text-center text-decoration-none mt-auto">
+                        Lihat Peringkat <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
         </div>
 
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                <div class="card-body">
-                    <span class="badge bg-primary-subtle text-primary p-2 rounded-3 mb-3"><i class="bi bi-trophy fs-4"></i></span>
-                    <h5 class="fw-bold">Leaderboard Skor</h5>
-                    <p class="text-muted small">Lihat peringkat skormu dibandingkan seluruh siswa aktif.</p>
-                    <a href="leaderboard.php" class="btn btn-primary btn-sm rounded-pill px-3">Lihat Peringkat</a>
+        <!-- KARTU 3: EVALUASI & FEEDBACK MENTOR -->
+        <div class="col-md-4">
+            <div class="cause-card h-100 d-flex flex-column">
+                <div class="cause-img">
+                    <img src="../image/program4.jpg" alt="Evaluasi & Feedback" loading="lazy">
+                    <span class="cause-tag">Evaluasi</span>
                 </div>
-            </div>
-        </div>
-
-        <div class="col-md-6 col-lg-3">
-            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                <div class="card-body">
-                    <span class="badge bg-info-subtle text-info p-2 rounded-3 mb-3"><i class="bi bi-chat-square-heart fs-4"></i></span>
-                    <h5 class="fw-bold">Evaluasi & Profil</h5>
-                    <p class="text-muted small">Kirim masukan untuk mentor dan perbarui data profil akunmu.</p>
-                    <a href="feedback.php" class="btn btn-outline-success btn-sm rounded-pill px-3">Beri Feedback</a>
+                <div class="cause-body d-flex flex-column flex-grow-1">
+                    <h5 class="font-display fw-bold">Evaluasi & Feedback</h5>
+                    <p class="text-muted small mb-3">Berikan penilaian kejelasan materi, interaksi kelas, dan saran untuk peningkatan belajar bersama mentor.</p>
+                    <div class="cause-progress-track mb-2">
+                        <div class="cause-progress-fill" style="width: 90%;"></div>
+                    </div>
+                  
+                    <a href="feedback.php" class="cause-donate d-block text-center text-decoration-none mt-auto">
+                        Beri Feedback <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
+<script src="../assets/bootstrap.bundle.min.js"></script>
 </body>
 </html>

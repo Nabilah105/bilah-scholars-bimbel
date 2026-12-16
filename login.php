@@ -1,17 +1,17 @@
 <?php
-session_start();
+session_start(); // untuk nyimpen data login
 require 'koneksi.php';
 
-if (isset($_POST['login'])) {
+if (isset($_POST['login'])) { // cek tombol login ditekan
     $username = $_POST['username'];
     $password = $_POST['password'];
 
     // 1
     $ambil = mysqli_query($conn, "SELECT * FROM users WHERE username = '$username'");
-    $user  = mysqli_fetch_assoc($ambil);
+    $user  = mysqli_fetch_assoc($ambil); // otomatis ambil data user dari database dan simpan ke array $user
 
     // 2
-    if ($user && password_verify($password, $user['password'])) {
+    if ($user && password_verify($password, $user['password'])) { // cek apakah password yang dimasukkan sama dengan password di database
         $_SESSION['login'] = true;
         $_SESSION['id']    = $user['id'];
         $_SESSION['nama']  = $user['nama'];

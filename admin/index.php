@@ -8,6 +8,11 @@ if (!isset($_SESSION['login']) || $_SESSION['role'] !== 'admin') {
 }
 
 $nama_admin = $_SESSION['nama'];
+
+// Hitung jumlah data dari database untuk ditampilkan di kartu
+$jml_soal     = mysqli_num_rows(mysqli_query($conn, "SELECT id FROM soal"));
+$jml_nilai    = mysqli_num_rows(mysqli_query($conn, "SELECT id FROM hasil_ujian"));
+$jml_feedback = mysqli_num_rows(mysqli_query($conn, "SELECT id FROM feedback_guru"));
 ?>
 
 <!DOCTYPE html>
@@ -16,8 +21,9 @@ $nama_admin = $_SESSION['nama'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin — Bilah Scholars</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="../assets/style.css" rel="stylesheet">
 </head>
 <body class="bg-light">
 
@@ -36,49 +42,77 @@ $nama_admin = $_SESSION['nama'];
     </div>
 </nav>
 
-<!-- Konten Utama Dashboard Admin -->
 <div class="container py-5">
     <div class="p-4 p-md-5 bg-white rounded-4 shadow-sm mb-4 border-start border-dark border-5">
         <h3 class="fw-bold mb-1">Panel Kendali Mentor & Admin</h3>
-        <p class="text-muted mb-0">Kelola bank soal latihan, paket tryout, pantau nilai siswa, serta tinjau evaluasi pembelajaran.</p>
+        <p class="text-muted mb-0">Kelola bank soal latihan, pantau nilai & leaderboard siswa, serta tinjau evaluasi pembelajaran.</p>
     </div>
 
-    <!-- 3 Menu Utama POV Admin -->
     <div class="row g-4">
+        <!-- KARTU 1: KELOLA BANK SOAL -->
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                <div class="card-body">
-                    <span class="badge bg-success-subtle text-success p-2 rounded-3 mb-3"><i class="bi bi-database-fill-gear fs-4"></i></span>
-                    <h5 class="fw-bold">Kelola Bank Soal</h5>
-                    <p class="text-muted small">Tambah, ubah, dan hapus soal untuk mode Latihan Mapel maupun Tryout.</p>
-                    <a href="kelola_soal.php" class="btn btn-dark btn-sm rounded-pill px-3">Buka Bank Soal</a>
+            <div class="cause-card h-100 d-flex flex-column">
+                <div class="cause-img">
+                    <img src="../image/program1.jpg" alt="Kelola Bank Soal" loading="lazy">
+                    <span class="cause-tag">Bank Soal</span>
+                </div>
+                <div class="cause-body d-flex flex-column flex-grow-1">
+                    <h5 class="font-display fw-bold">Kelola Bank Soal</h5>
+                    <p class="text-muted small mb-3">Tambah, ubah, dan hapus soal latihan untuk mata pelajaran Matematika dan Bahasa Inggris.</p>
+                    <div class="cause-progress-track mb-2">
+                        <div class="cause-progress-fill" style="width: 80%;"></div>
+                    </div>
+   <a href="kelola_soal.php" class="cause-donate d-block text-center text-decoration-none mt-auto">
+    Buka Bank Soal <i class="bi bi-arrow-right ms-1"></i>
+</a>
                 </div>
             </div>
         </div>
 
+        <!-- KARTU 2: REKAP NILAI & LEADERBOARD -->
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                <div class="card-body">
-                    <span class="badge bg-primary-subtle text-primary p-2 rounded-3 mb-3"><i class="bi bi-bar-chart-line-fill fs-4"></i></span>
-                    <h5 class="fw-bold">Rekap Nilai & Leaderboard</h5>
-                    <p class="text-muted small">Pantau riwayat pengerjaan ujian, rincian jawaban, dan peringkat siswa.</p>
-                    <a href="rekap_nilai.php" class="btn btn-primary btn-sm rounded-pill px-3">Lihat Rekap</a>
+            <div class="cause-card h-100 d-flex flex-column">
+                <div class="cause-img">
+                    <img src="../image/program3.jpg" alt="Rekap Nilai & Leaderboard" loading="lazy">
+                    <span class="cause-tag">Peringkat</span>
+                </div>
+                <div class="cause-body d-flex flex-column flex-grow-1">
+                    <h5 class="font-display fw-bold">Rekap Nilai & Leaderboard</h5>
+                    <p class="text-muted small mb-3">Pantau riwayat pengerjaan latihan siswa dan peringkat nilai tertinggi dari seluruh peserta.</p>
+                    <div class="cause-progress-track mb-2">
+                        <div class="cause-progress-fill" style="width: 75%;"></div>
+                    </div>
+                  
+                    <a href="rekap_nilai.php" class="cause-donate d-block text-center text-decoration-none mt-auto">
+    Lihat Rekap <i class="bi bi-arrow-right ms-1"></i>
+</a>
                 </div>
             </div>
         </div>
 
+        <!-- KARTU 3: FEEDBACK SISWA (TERPISAH) -->
         <div class="col-md-4">
-            <div class="card h-100 border-0 shadow-sm rounded-4 p-3">
-                <div class="card-body">
-                    <span class="badge bg-warning-subtle text-warning p-2 rounded-3 mb-3"><i class="bi bi-chat-left-quote-fill fs-4"></i></span>
-                    <h5 class="fw-bold">Feedback Siswa</h5>
-                    <p class="text-muted small">Baca rating dan catatan evaluasi dari siswa terhadap kualitas pengajaran.</p>
-                    <a href="lihat_feedback.php" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold">Baca Feedback</a>
+            <div class="cause-card h-100 d-flex flex-column">
+                <div class="cause-img">
+                   <img src="../image/program4.jpg" alt="Rekap Nilai & Leaderboard" loading="lazy">
+                    <span class="cause-tag">Peringkat</span>
+                </div>
+                <div class="cause-body d-flex flex-column flex-grow-1">
+                    <h5 class="font-display fw-bold">Feedback Siswa</h5>
+                    <p class="text-muted small mb-3">Baca rating dan catatan evaluasi dari siswa terhadap kualitas pengajaran mentor.</p>
+                    <div class="cause-progress-track mb-2">
+                        <div class="cause-progress-fill" style="width: 90%;"></div>
+                    </div>
+                
+                    <a href="lihat_feedback.php" class="cause-donate d-block text-center text-decoration-none mt-auto">
+                        Baca Feedback <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
         </div>
     </div>
 </div>
 
+<script src="../assets/bootstrap.bundle.min.js"></script>
 </body>
 </html>

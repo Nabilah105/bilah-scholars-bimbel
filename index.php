@@ -1,5 +1,5 @@
 <?php
-session_start();
+session_start(); 
 require 'koneksi.php';
 ?>
 
@@ -194,7 +194,7 @@ require 'koneksi.php';
     </div>
     <div class="row g-4">
 
-      <div class="col-md-6 col-lg-4" data-aos="fade-up">
+      <div class="col-md-6 col-lg-6" data-aos="fade-up">
         <div class="cause-card">
           <div class="cause-img">
             <img src="image/program1.jpg" loading="lazy">
@@ -220,33 +220,8 @@ require 'koneksi.php';
         </div>
       </div>
 
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
-        <div class="cause-card">
-          <div class="cause-img">
-            <img src="image/program2.jpg" alt="Clean water well campaign" loading="lazy">
-            <span class="cause-tag">Mode Ujian</span>
-          </div>
-          <div class="cause-body">
-            <h5 class="font-display fw-bold">Simulasi Tryout (TO)</h5>
-            <p class="text-muted small mb-0">Uji kesiapan ujian dengan timer otomatis serta evaluasi jawaban dan pembahasan lengkap.</p>
-            <div class="cause-progress-track"><div class="cause-progress-fill" data-progress="55"></div></div>
-
-<?php if (isset($_SESSION['login']) && $_SESSION['role'] === 'siswa') : ?>
-      <button type="button" class="cause-donate" onclick="window.location.href='siswa/tryout.php';">Mulai Tryout</button>
-
-<?php elseif (isset($_SESSION['login']) && $_SESSION['role'] === 'admin') : ?>
-      <button type="button" class="cause-donate" onclick="window.location.href='admin/soal.php';">Kelola Soal Tryout</button>
-
-<?php else : ?>
-      <button type="button" class="cause-donate" 
-              onclick="alert('Silakan masuk sebagai Siswa atau Guru terlebih dahulu untuk mengakses fitur ini!'); window.location.href='login.php';">Mulai Tryout</button>
-<?php endif; ?>
-
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+  
+      <div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="200">
         <div class="cause-card">
           <div class="cause-img">
             <img src="image/program3.jpg" alt="School supplies campaign" loading="lazy">
